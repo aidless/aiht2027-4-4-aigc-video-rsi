@@ -1,0 +1,20 @@
+{
+  "code": "4.4",
+  "title": "面向 AIGC 视频制作任务的递归自我改进",
+  "direction": "方向四 · 递归自我改进（RSI）",
+  "required_packages": [
+    "torch",
+    "diffusers",
+    "transformers"
+  ],
+  "required_commands": [
+    "ffmpeg",
+    "git"
+  ],
+  "required_paths": [
+    "data/video_tasks"
+  ],
+  "hardware_notes": [
+    "视频生成 GPU 算力和素材授权待确认"
+  ]
+}

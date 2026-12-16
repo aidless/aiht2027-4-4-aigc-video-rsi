@@ -1,0 +1,260 @@
+{
+  "topic": "4.4",
+  "scope": "评测栈校准演示，非生成模型实测；单条生成耗时未核实",
+  "warning": "合成样例仅校准评测栈检出能力；自动指标为代理口径（直方图相关/块运动），非 VBench CLIP/RAFT 原指标",
+  "expected_rules": {
+    "min_duration_s": 4.0,
+    "max_duration_s": 30.0,
+    "min_height": 48,
+    "min_width": 64,
+    "min_fps": 12.0
+  },
+  "fps_assumed": 24.0,
+  "detection_criteria": {
+    "flicker_defect": "flicker_index > 0.15 判闪烁缺陷",
+    "jump_defect": "subject_centroid_jerk_px > 2.0 且 flicker_index<=0.15 判主体跳变（块运动 jerk 仅作辅证，实测 good 0.75/jump 0.95 对比弱）",
+    "short_defect": "hard_rules.all_ok == False（时长不足）判硬规则违规"
+  },
+  "samples": {
+    "good": {
+      "frame_consistency_proxy": {
+        "hist_corr_mean": 0.999753,
+        "frame_diff_mean": 3.437644,
+        "flicker_index": 7e-05,
+        "n_frames": 120,
+        "proxy_note": "直方图相关代理，非 CLIP/DINO 帧一致性"
+      },
+      "motion_smoothness": {
+        "jerkiness": 0.752493,
+        "mean_speed_px_per_frame": 0.633546,
+        "smoothness_proxy": 0.570616,
+        "subject_centroid_jerk_px": 0.211864,
+        "proxy_note": "块运动估计替身，非稠密光流(RAFT)；质心二阶统计仅校准跳变注入，假设 0-255 尺度与亮主体",
+        "n_frames": 120
+      },
+      "hard_rules": {
+        "duration_s": 5.0,
+        "height": 64,
+        "width": 96,
+        "fps": 24.0,
+        "n_frames": 120,
+        "duration_ok": true,
+        "resolution_ok": true,
+        "fps_ok": true,
+        "all_ok": true
+      },
+      "text_consistency": {
+        "status": "NOT_EVALUATED",
+        "reason": "无 VLM/CLIP 模型接入；文本-视频对齐分数待真模型，本栈不伪造",
+        "rule_checks": {
+          "duration_s": 5.0,
+          "height": 64,
+          "width": 96,
+          "fps": 24.0,
+          "n_frames": 120,
+          "duration_ok": true,
+          "resolution_ok": true,
+          "fps_ok": true,
+          "all_ok": true
+        }
+      }
+    },
+    "flicker": {
+      "frame_consistency_proxy": {
+        "hist_corr_mean": 0.305921,
+        "frame_diff_mean": 119.105826,
+        "flicker_index": 0.523006,
+        "n_frames": 120,
+        "proxy_note": "直方图相关代理，非 CLIP/DINO 帧一致性"
+      },
+      "motion_smoothness": {
+        "jerkiness": 0.826389,
+        "mean_speed_px_per_frame": 0.62159,
+        "smoothness_proxy": 0.547529,
+        "subject_centroid_jerk_px": 12.326204,
+        "proxy_note": "块运动估计替身，非稠密光流(RAFT)；质心二阶统计仅校准跳变注入，假设 0-255 尺度与亮主体",
+        "n_frames": 120
+      },
+      "hard_rules": {
+        "duration_s": 5.0,
+        "height": 64,
+        "width": 96,
+        "fps": 24.0,
+        "n_frames": 120,
+        "duration_ok": true,
+        "resolution_ok": true,
+        "fps_ok": true,
+        "all_ok": true
+      },
+      "text_consistency": {
+        "status": "NOT_EVALUATED",
+        "reason": "无 VLM/CLIP 模型接入；文本-视频对齐分数待真模型，本栈不伪造",
+        "rule_checks": {
+          "duration_s": 5.0,
+          "height": 64,
+          "width": 96,
+          "fps": 24.0,
+          "n_frames": 120,
+          "duration_ok": true,
+          "resolution_ok": true,
+          "fps_ok": true,
+          "all_ok": true
+        }
+      }
+    },
+    "jump": {
+      "frame_consistency_proxy": {
+        "hist_corr_mean": 0.999711,
+        "frame_diff_mean": 22.271551,
+        "flicker_index": 0.004141,
+        "n_frames": 120,
+        "proxy_note": "直方图相关代理，非 CLIP/DINO 帧一致性"
+      },
+      "motion_smoothness": {
+        "jerkiness": 0.95317,
+        "mean_speed_px_per_frame": 0.648952,
+        "smoothness_proxy": 0.511988,
+        "subject_centroid_jerk_px": 17.262789,
+        "proxy_note": "块运动估计替身，非稠密光流(RAFT)；质心二阶统计仅校准跳变注入，假设 0-255 尺度与亮主体",
+        "n_frames": 120
+      },
+      "hard_rules": {
+        "duration_s": 5.0,
+        "height": 64,
+        "width": 96,
+        "fps": 24.0,
+        "n_frames": 120,
+        "duration_ok": true,
+        "resolution_ok": true,
+        "fps_ok": true,
+        "all_ok": true
+      },
+      "text_consistency": {
+        "status": "NOT_EVALUATED",
+        "reason": "无 VLM/CLIP 模型接入；文本-视频对齐分数待真模型，本栈不伪造",
+        "rule_checks": {
+          "duration_s": 5.0,
+          "height": 64,
+          "width": 96,
+          "fps": 24.0,
+          "n_frames": 120,
+          "duration_ok": true,
+          "resolution_ok": true,
+          "fps_ok": true,
+          "all_ok": true
+        }
+      }
+    },
+    "short": {
+      "frame_consistency_proxy": {
+        "hist_corr_mean": 0.999528,
+        "frame_diff_mean": 4.48282,
+        "flicker_index": 9.7e-05,
+        "n_frames": 6,
+        "proxy_note": "直方图相关代理，非 CLIP/DINO 帧一致性"
+      },
+      "motion_smoothness": {
+        "jerkiness": 0.277778,
+        "mean_speed_px_per_frame": 0.629297,
+        "smoothness_proxy": 0.782609,
+        "subject_centroid_jerk_px": 0.127551,
+        "proxy_note": "块运动估计替身，非稠密光流(RAFT)；质心二阶统计仅校准跳变注入，假设 0-255 尺度与亮主体",
+        "n_frames": 6
+      },
+      "hard_rules": {
+        "duration_s": 0.25,
+        "height": 64,
+        "width": 96,
+        "fps": 24.0,
+        "n_frames": 6,
+        "duration_ok": false,
+        "resolution_ok": true,
+        "fps_ok": true,
+        "all_ok": false
+      },
+      "text_consistency": {
+        "status": "NOT_EVALUATED",
+        "reason": "无 VLM/CLIP 模型接入；文本-视频对齐分数待真模型，本栈不伪造",
+        "rule_checks": {
+          "duration_s": 0.25,
+          "height": 64,
+          "width": 96,
+          "fps": 24.0,
+          "n_frames": 6,
+          "duration_ok": false,
+          "resolution_ok": true,
+          "fps_ok": true,
+          "all_ok": false
+        }
+      }
+    }
+  },
+  "detections": {
+    "good": {
+      "flicker_detected": false,
+      "jump_detected": false,
+      "hard_rule_failed": false
+    },
+    "flicker": {
+      "flicker_detected": true,
+      "jump_detected": false,
+      "hard_rule_failed": false
+    },
+    "jump": {
+      "flicker_detected": false,
+      "jump_detected": true,
+      "hard_rule_failed": false
+    },
+    "short": {
+      "flicker_detected": false,
+      "jump_detected": false,
+      "hard_rule_failed": true
+    }
+  },
+  "calibration_summary": {
+    "good_passes_all": true,
+    "flicker_detected": true,
+    "jump_detected": true,
+    "short_hard_rule_failed": true
+  },
+  "blind_demo": {
+    "note": "合成演示答卷（G1 7胜/G0 2胜/1平），非真人盲评实测",
+    "rater_view_example": [
+      {
+        "pair_id": "P000",
+        "pair_key": "prompt-0",
+        "left": "left",
+        "right": "right"
+      },
+      {
+        "pair_id": "P001",
+        "pair_key": "prompt-1",
+        "left": "left",
+        "right": "right"
+      }
+    ],
+    "stats": {
+      "target_group": "G1",
+      "wins": 7,
+      "losses": 2,
+      "ties": 1,
+      "n_decided": 9,
+      "win_rate": 0.777778,
+      "wilson95_ci": [
+        0.452583,
+        0.936776
+      ]
+    },
+    "iteration_judgement_demo": {
+      "auto_improved_dims": 2,
+      "min_dims_required": 2,
+      "blind_win_rate": 0.777778,
+      "win_threshold": 0.55,
+      "threshold_source": "app-agent-cluster.md §2.3 预注册阈值：盲评胜率>55% 且自动维度≥2（先于实验写死）",
+      "dims_ok": true,
+      "blind_ok": true,
+      "iteration_valid": true,
+      "verdict": "迭代有效（预注册判据成立）"
+    }
+  }
+}

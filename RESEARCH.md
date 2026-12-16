@@ -67,3 +67,11 @@
 - 判据硬门：迭代须在≥2 个自动维度+盲评胜率>55%（预先写死）才算有效；自动涨盲评不涨判指标 hacking。单条生成墙钟未核到可引用官方数，不得编造。
 - 当前阻塞/下一步：GPU 显存档与生成耗时实测待确认；官方指定 Pika HD 配置调用与成本待确认；素材须自备授权。
 - 依据：本地五簇深挖档案 `aiht2027-research/dossiers/app-agent-cluster.md §2.3`（外部数字仅引用其中已核验标注者，未核实项不得引用）。本节是研究设计回写，不代表核心原型已完成。
+
+## 本轮实测（2026-12-16 全做批次二）
+
+- 范围：**只做评测栈（无 GPU 生成）**，`src/video_eval.py`（标准库+numpy）。帧间一致性用直方图相关代理（明示非 CLIP/DINO 口径）、运动平滑用块运动估计替身+主体质心二阶统计（明示非 RAFT 稠密光流）、文本一致性仅占位接口返回 `NOT_EVALUATED`（无多模态模型不伪造分数）、硬规则逐项校验时长/分辨率/帧率。
+- 合成校准样例（`synthetic_video`，120 帧@24fps=5s）：good 全过（hist_corr 0.9998、flicker 0.00007、质心 jerk 0.21px）；flicker 注入被检出（flicker_index 0.523>0.15、hist_corr 0.306）；jump 注入被检出（质心 jerk 17.3px>2.0；辅证块运动 jerk 0.95 vs good 0.75 对比弱，已如实记录并改用质心口径）；short 被硬规则检出（0.25s<4s）。置换不变性边界已注记（像素置换不改变直方图，相关仍为 1）。
+- 盲评工具：`make_blind_pairs` 随机左右序、评测人视图不含组别（测试断言）；`blind_win_rate` 给 Wilson 95% CI；`iteration_valid` 预注册判据：自动维度≥2 且胜率>55%（严格大于，55% 本身不达标），来源注明档案 §2.3；自动涨盲评不涨判 hacking。演示答卷为合成（G1 7胜/2负/1平，胜率 0.778，CI [0.453,0.937]），非真人盲评。
+- 验收：`python3 -m unittest discover -s tests -v` 13 tests OK（手算小例/缺陷检出/随机化不泄漏/判据边界）；`python3 scripts/run_demo.py` 落盘 `results/demo.json`，标注「评测栈校准演示，非生成模型实测；单条生成耗时未核实」。未做 git commit/push。
+- 未验证：真生成模型、VBench 原指标（CLIP/RAFT/VLM）、真人盲评均未跑；代理指标与原指标的校准关系待 GPU 与模型到位后实测。
